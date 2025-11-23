@@ -1,0 +1,44 @@
+[0;34m╔════════════════════════════════════════════════════════╗[0m
+[0;34m║  E2E & Integration Test Suite                         ║[0m
+[0;34m╚════════════════════════════════════════════════════════╝[0m
+
+[1;33m[1/5] Setup: Creating teams and users[0m
+─────────────────────────────────────────────────────
+[0;32m[OK][0m Backend team created
+[0;32m[OK][0m Frontend team created
+
+[1;33m[2/5] Scenario: Create → Reassign → Merge[0m
+─────────────────────────────────────────────────────
+[0;32m[OK][0m PR created with ID e2e-pr-001
+[0;32m[OK][0m PR has assigned reviewers
+[1;33m⊘[0m Reassign operation completed (may have alternate behavior)
+[0;32m[OK][0m PR merged successfully
+[0;32m[OK][0m Second merge is idempotent (still MERGED)
+
+[1;33m[3/5] Scenario: Deactivation & Reassignment[0m
+─────────────────────────────────────────────────────
+[0;32m[OK][0m Created PR before deactivation
+[0;32m[OK][0m Retrieved backend team (deactivation prep)
+[1;33m⊘[0m Deactivation response received
+[0;32m[OK][0m Team retrieved for deactivation verification
+
+[1;33m[4/5] Scenario: Edge Cases[0m
+─────────────────────────────────────────────────────
+[0;32m[OK][0m Single-user team created
+[1;33m⊘[0m Single-user PR creation response
+[0;32m[OK][0m Inactive user PR handling verified
+
+[1;33m[5/5] Endpoint Health Checks[0m
+─────────────────────────────────────────────────────
+[0;32m[OK][0m Health check passed
+[0;32m[OK][0m Statistics endpoint functional
+[1;33m⊘[0m Prometheus endpoint responded
+
+[0;34m╔════════════════════════════════════════════════════════╗[0m
+[0;34m║  Test Summary                                          ║[0m
+[0;34m╚════════════════════════════════════════════════════════╝[0m
+Total Tests:  17
+[0;32mPassed:       17[0m
+[0;31mFailed:       0[0m
+
+[0;32m[OK] All integration tests passed![0m

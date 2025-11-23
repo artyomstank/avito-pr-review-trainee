@@ -1,0 +1,75 @@
+[0;34m╔════════════════════════════════════════════════════════╗[0m
+[0;34m║         INTEGRATION TESTING SUITE                     ║[0m
+[0;34m╚════════════════════════════════════════════════════════╝[0m
+
+[1;33mGroup 1: Team Workflow[0m
+
+Creating team 'integration-team-0029'...
+[0;32m[OK] PASSED[0m: Create Integration Team
+Verifying team creation...
+[0;32m[OK] PASSED[0m: Get Created Team
+
+[1;33mGroup 2: PR Creation and Assignment Workflow[0m
+
+Creating PR from team member...
+[0;32m[OK] PASSED[0m: Create PR from Team Member
+Verifying PR assignment...
+[0;32m[OK] PASSED[0m: PR has assigned reviewers
+
+[1;33mGroup 3: Multiple PR Operations[0m
+
+[0;32m[OK] PASSED[0m: Create PR int-pr-test-2
+[0;32m[OK] PASSED[0m: Create PR int-pr-test-3
+[0;32m[OK] PASSED[0m: Create PR int-pr-test-4
+[0;32m[OK] PASSED[0m: Create PR int-pr-test-5
+
+[1;33mGroup 4: User Review Workflow[0m
+
+[0;32m[OK] PASSED[0m: Get PRs for int-u1-0029
+[0;32m[OK] PASSED[0m: Get PRs for int-u2-0029
+[0;32m[OK] PASSED[0m: Get PRs for int-u3-0029
+
+[1;33mGroup 5: PR State Transitions[0m
+
+Merging PR int-pr-test-1-0029...
+[0;32m[OK] PASSED[0m: Merge PR: Status Changed to MERGED
+
+[1;33mGroup 6: User Status Changes[0m
+
+Deactivating user int-u2-0029...
+[0;32m[OK] PASSED[0m: Deactivate User int-u2
+
+[1;33mGroup 7: Statistics Verification[0m
+
+Getting statistics...
+[0;32m[OK] PASSED[0m: Get Statistics Response
+[0;32m[OK] PASSED[0m: Statistics contain PR data
+[0;32m[OK] PASSED[0m: Statistics contain team data
+
+[1;33mGroup 8: Team Deactivation[0m
+
+Deactivating team members with reassignment...
+[0;32m[OK] PASSED[0m: Deactivate Team Members
+
+[1;33mGroup 9: Data Persistence[0m
+
+Verifying data persists across requests...
+[0;32m[OK] PASSED[0m: Data Persists in Database
+
+[1;33mGroup 10: Error Handling[0m
+
+[0;32m[OK] PASSED[0m: Correctly handles non-existent PR
+[0;32m[OK] PASSED[0m: Correctly validates empty user_id
+
+[0;34m╔════════════════════════════════════════════════════════╗[0m
+[0;34m║            INTEGRATION TEST SUMMARY                   ║[0m
+[0;34m╚════════════════════════════════════════════════════════╝[0m
+
+[0;32mPassed: 20[0m
+[0;31mFailed: 0[0m
+Total Tests: 20
+
+Log file: [0;36mintegration_test_results.log[0m
+
+[0;32m[OK] ALL INTEGRATION TESTS PASSED![0m
+

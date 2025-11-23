@@ -1,4 +1,4 @@
-.PHONY: help build up down logs test test-curl test-integration test-e2e test-load test-stress lint fmt clean dev
+.PHONY: help build up down logs test test-integration test-e2e clean dev status metrics
 
 # Default target
 help:
@@ -11,20 +11,15 @@ help:
 	@echo "  make build           - Build Docker image"
 	@echo ""
 	@echo "Test Commands:"
-	@echo "  make test            - Run all tests"
-	@echo "  make test-curl       - Run CURL/HTTP endpoint tests"
+	@echo "  make test            - Run all available tests"
 	@echo "  make test-integration - Run integration tests"
 	@echo "  make test-e2e        - Run E2E tests"
-	@echo "  make test-load       - Run load tests (Apache Bench)"
-	@echo "  make test-stress     - Run stress tests (K6)"
-	@echo ""
-	@echo "Code Quality:"
-	@echo "  make lint            - Run Go linter (golangci-lint)"
-	@echo "  make fmt             - Format code (gofmt)"
 	@echo ""
 	@echo "Development:"
 	@echo "  make dev             - Start services in foreground"
 	@echo "  make clean           - Stop services and remove containers"
+	@echo "  make status          - Check service health status"
+	@echo "  make metrics         - View metrics"
 
 # Docker targets
 up:
@@ -48,12 +43,8 @@ clean:
 
 # Test targets
 test: up
-	@echo "Running all tests..."
+	@echo "Running all available tests..."
 	@bash run_tests.sh all
-
-test-curl: up
-	@echo "Running CURL tests..."
-	@bash run_tests.sh curl
 
 test-integration: up
 	@echo "Running integration tests..."
@@ -63,28 +54,19 @@ test-e2e: up
 	@echo "Running E2E tests..."
 	@bash run_tests.sh e2e
 
-test-load: up
-	@echo "Running load tests..."
-	@bash run_tests.sh load
-
-test-stress: up
-	@echo "Running stress tests (requires K6)..."
-	@bash run_tests.sh stress
-
-# Code quality targets
-lint:
-	@echo "Running linter..."
-	golangci-lint run ./...
-
-fmt:
-	@echo "Formatting code..."
-	go fmt ./...
+# View metrics
+metrics:
+	@echo "Viewing metrics..."
+	@bash view_metrics.sh
 
 # Development targets
-verify-setup:
-	@echo "Verifying project setup..."
-	@bash verify_project.sh
-
 status:
 	@echo "Service Status:"
-	@curl -s http://localhost:8080/health && echo "" || echo "Service not running"
+	@curl -s http://localhost:8080/health > /dev/null && echo "✅ Service is running" || echo "❌ Service not running"
+
+# Информация о доступных тестах
+list-tests:
+	@echo "Available test scripts:"
+	@ls -la *.sh 2>/dev/null | grep -E '(test|e2e|integration|metrics)' || echo "No test scripts found"
+	@echo ""
+	@echo "Available test targets: test test-integration test-e2e"

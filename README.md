@@ -82,11 +82,9 @@ avito/
 ### все тесты запускаются командами из makefile:
 ```bash
 make test            # Все тесты
-make test-curl       # HTTP тесты
 make test-integration # Интеграционные тесты
 make test-e2e        # E2E тесты
 make test-load       # Нагрузочные тесты
-make test-stress     # Стресс-тесты (K6)
 ```
 
 ### прочая информация:
