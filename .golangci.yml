@@ -1,0 +1,56 @@
+run:
+  timeout: 5m
+  tests: true
+  allow-parallel-runners: true
+
+linters:
+  enable:
+    # Essentials
+    - errcheck       # Unhandled errors
+    - govet          # Go vet static analysis
+    - ineffassign    # Ineffectual assignments
+    - staticcheck    # Advanced static analysis
+    - unused         # Unused code
+    
+    # Code quality
+    - goimports      # Import organization
+    - gofmt          # Code formatting
+    - goconst        # Constants that could be const
+    
+    # Security
+    - gosec          # Security issues
+    
+    # Complexity
+    - gocyclo        # Cyclomatic complexity
+    - nakedret       # Naked returns in functions > 5 lines
+    
+    # Duplication
+    - dupl           # Code duplication
+    
+    # Misspell
+    - misspell       # Spelling errors in comments
+    
+    # Other
+    - gocritic       # Bug, performance and style issues
+    - godot          # Comments should end with period
+
+linters-settings:
+  gocyclo:
+    min-complexity: 15
+    
+  errcheck:
+    check-type-assertions: true
+    check-blank: false
+    
+  nakedret:
+    max-func-lines: 5
+    
+  dupl:
+    threshold: 150
+    
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+      - opinionated
+      - performance
